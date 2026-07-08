@@ -45,6 +45,6 @@ ENV LC_ALL=en_US.UTF-8
 
 WORKDIR /work
 
-# Keep container ready for interactive use:
-#   docker run --rm -it -v "$PWD":/work yocto-kas:latest bash
-CMD ["bash"]
+ENV SHELL=/bin/bash
+ENTRYPOINT ["kas"]
+CMD ["build"]
