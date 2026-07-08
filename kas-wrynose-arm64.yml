@@ -39,7 +39,6 @@ bblayers_conf_header:
       ${TOPDIR}/../sources/meta-openembedded/meta-oe \
       ${TOPDIR}/../sources/meta-openembedded/meta-networking \
       ${TOPDIR}/../sources/meta-openembedded/meta-python \
-      ${TOPDIR}/../sources/meta-arm/meta-arm \
       "
 
 local_conf_header:
