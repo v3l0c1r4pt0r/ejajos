@@ -1,0 +1,59 @@
+header:
+  version: 14
+
+machine: qemuarm64
+
+target:
+  - busybox
+
+repos:
+  openembedded-core:
+    url: "https://git.openembedded.org/openembedded-core"
+    branch: "wrynose"
+    path: "sources/openembedded-core"
+
+  bitbake:
+    url: "https://git.openembedded.org/bitbake"
+    branch: "master"
+    path: "sources/bitbake"
+
+  meta-openembedded:
+    url: "https://git.openembedded.org/meta-openembedded"
+    branch: "wrynose"
+    path: "sources/meta-openembedded"
+    layers:
+      meta-oe:
+      meta-networking:
+      meta-python:
+
+  meta-arm:
+    url: "https://git.yoctoproject.org/meta-arm"
+    branch: "wrynose"
+    path: "sources/meta-arm"
+
+bblayers_conf_header:
+  meta-base: |
+    BBPATH = "${TOPDIR}"
+    BBLAYERS ?= " \
+      ${TOPDIR}/../sources/openembedded-core/meta \
+      ${TOPDIR}/../sources/meta-openembedded/meta-oe \
+      ${TOPDIR}/../sources/meta-openembedded/meta-networking \
+      ${TOPDIR}/../sources/meta-openembedded/meta-python \
+      ${TOPDIR}/../sources/meta-arm/meta-arm \
+      "
+
+local_conf_header:
+  base: |
+    CONF_VERSION = "2"
+    DL_DIR ?= "${TOPDIR}/downloads"
+    SSTATE_DIR ?= "${TOPDIR}/sstate-cache"
+    TMPDIR ?= "${TOPDIR}/build/tmp"
+    PACKAGE_CLASSES ?= "package_rpm"
+    EXTRA_IMAGE_FEATURES ?= "debug-tweaks"
+    USER_CLASSES ?= "buildstats"
+    PATCHRESOLVE = "noop"
+    # Use glibc as the default C library
+    TCLIBC = "glibc"
+    # Basic ARMv8-A tuning as a starting point (Ampere Altra is ARMv8.2+)
+    DEFAULTTUNE ?= "aarch64"
+
